@@ -10,6 +10,7 @@
 | [tokens/starlight.css](tokens/starlight.css) | 把 Starlight 的變數對應到 tokens（Starlight 網站使用） |
 | [tokens/viz-theme.mjs](tokens/viz-theme.mjs) | Mermaid、Chart.js、D3 共用的配色與設定 |
 | [preview.html](preview.html) | 色票與元件預覽，直接用瀏覽器打開 |
+| [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) | 給 AI agent 的維護說明：檔案分工、同步規則、版本規則、驗證方式 |
 
 ## 在專案中採用
 
@@ -19,7 +20,7 @@
    ```css
    :root { --k-cp: var(--d-control); --k-store: var(--d-state); }
    ```
-4. 把下面這段加到專案的 `CLAUDE.md`：
+4. 把下面這段加到專案的 `AGENTS.md`（`CLAUDE.md` 用 `@AGENTS.md` 匯入它，不重複內容）：
 
 ```markdown
 ## UI / Design
@@ -31,7 +32,7 @@
 
 ## 更新
 
-本 repo 用 SemVer 管理版本（見 [CHANGELOG.md](CHANGELOG.md)）。升級時，重新複製 `tokens/*` 到各專案，並更新 CLAUDE.md 裡的版本號。
+本 repo 用 SemVer 管理版本（見 [CHANGELOG.md](CHANGELOG.md)）。升級時，重新複製 `tokens/*` 到各專案，並更新各專案 AGENTS.md 裡的版本號。
 
 ## 各專案遷移重點（v1.0.0）
 
