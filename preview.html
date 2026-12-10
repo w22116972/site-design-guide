@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>site-design-guide · Preview</title>
+<link rel="stylesheet" href="tokens/tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: var(--fs-md)/var(--lh-body) var(--font); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  header { position: sticky; top: 0; z-index: 10; height: var(--header-h); display: flex; align-items: center; gap: var(--sp-3); padding: 0 var(--sp-4); background: var(--surface); border-bottom: 1px solid var(--outline); }
+  header b { font-weight: var(--fw-bold); }
+  header .sp { flex: 1; }
+  main { max-width: var(--content-w); margin: 0 auto; padding: var(--sp-5) var(--sp-4) var(--sp-7); }
+  h1 { font-size: var(--fs-2xl); line-height: var(--lh-tight); margin: var(--sp-3) 0; }
+  h2 { font-size: var(--fs-xl); line-height: var(--lh-tight); margin: var(--sp-6) 0 var(--sp-3); }
+  .muted { color: var(--text-2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+  .sw { border: 1px solid var(--outline); border-radius: var(--radius-s); overflow: hidden; background: var(--surface); font-size: var(--fs-xs); }
+  .sw i { display: block; height: 44px; }
+  .sw i + i { height: 20px; }
+  .sw span { display: block; padding: var(--sp-2); font-family: var(--mono); }
+  .btn { font: inherit; font-size: var(--fs-sm); min-height: 40px; padding: 0 var(--sp-4); border-radius: var(--radius-pill); border: 1px solid var(--outline); background: transparent; color: var(--text); cursor: pointer; transition: background var(--dur-fast) var(--ease); }
+  .btn:hover { background: var(--surface-2); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+  .btn[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary-soft-ink); border-color: transparent; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .chip { font-size: var(--fs-xs); padding: 2px 10px; border-radius: var(--radius-pill); }
+  .card { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--radius-m); padding: var(--sp-4); transition: box-shadow var(--dur-fast) var(--ease); }
+  .card:hover { box-shadow: var(--shadow-1); }
+  .callout { border-left: 4px solid var(--c); background: var(--cs); border-radius: var(--radius-s); padding: var(--sp-3) var(--sp-4); margin: var(--sp-3) 0; }
+  .callout b { color: var(--ci, var(--c)); }
+  .q { border: 1px solid var(--outline); border-left: 4px solid var(--lv); border-radius: var(--radius-m); background: var(--surface); padding: var(--sp-4); }
+  .q summary { cursor: pointer; color: var(--link); }
+  code { font-family: var(--mono); font-size: .9em; background: var(--surface-2); padding: .1em .35em; border-radius: var(--radius-xs); }
+  .term { background: var(--term-bg); color: var(--term-text); border-radius: var(--radius-m); padding: var(--sp-4); font: var(--fs-sm)/1.5 var(--mono); overflow-x: auto; }
+  .term .p { color: var(--term-prompt); } .term .d { color: var(--term-dim); }
+  svg text { font-family: var(--font); font-size: 13px; fill: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--primary)" d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg>
+  <b>site-design-guide</b><span class="muted">v1.0.0</span>
+  <span class="sp"></span>
+  <button class="btn" id="theme" type="button">切換深色 / 淺色</button>
+</header>
+<main>
+  <h1>Design tokens 預覽</h1>
+  <p class="muted">所有樣式都只用 <code>tokens/tokens.css</code> 的變數。切換主題可以檢查深色模式的效果。</p>
+
+  <h2>介面色</h2>
+  <div class="grid" id="ui"></div>
+
+  <h2>領域語意色（DESIGN.md §3）</h2>
+  <div class="grid" id="roles"></div>
+
+  <h2>示意圖（手寫 SVG，使用語意色）</h2>
+  <div class="card">
+    <svg viewBox="0 0 560 150" role="img" aria-label="kubectl 經由 kube-apiserver 寫入 etcd，kubelet 以 watch 取得變更">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--text-2)"/></marker></defs>
+      <rect x="10" y="50" width="110" height="44" rx="10" fill="var(--d-external-soft)" stroke="var(--d-external)" stroke-width="1.5"/><text x="65" y="77" text-anchor="middle">kubectl</text>
+      <rect x="220" y="50" width="130" height="44" rx="10" fill="var(--d-control-soft)" stroke="var(--d-control)" stroke-width="1.5"/><text x="285" y="77" text-anchor="middle">kube-apiserver</text>
+      <rect x="440" y="10" width="110" height="44" rx="10" fill="var(--d-state-soft)" stroke="var(--d-state)" stroke-width="1.5"/><text x="495" y="37" text-anchor="middle">etcd</text>
+      <rect x="440" y="96" width="110" height="44" rx="10" fill="var(--d-node-soft)" stroke="var(--d-node)" stroke-width="1.5"/><text x="495" y="123" text-anchor="middle">kubelet</text>
+      <path d="M120 72H216" stroke="var(--text-2)" stroke-width="1.5" marker-end="url(#a)"/><text x="168" y="64" text-anchor="middle" style="font-size:11px">HTTPS</text>
+      <path d="M350 64L436 36" stroke="var(--text-2)" stroke-width="1.5" marker-end="url(#a)"/><text x="392" y="40" text-anchor="middle" style="font-size:11px">gRPC</text>
+      <path d="M436 116L352 84" stroke="var(--text-2)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/><text x="392" y="122" text-anchor="middle" style="font-size:11px">watch</text>
+    </svg>
+    <p class="muted" style="margin:var(--sp-2) 0 0;font-size:var(--fs-sm)">實線表示同步請求，虛線表示 watch／非同步。</p>
+  </div>
+
+  <h2>按鈕與 Chip</h2>
+  <div class="row">
+    <button class="btn primary" type="button">主要動作</button>
+    <button class="btn" type="button">次要動作</button>
+    <button class="btn" type="button" aria-pressed="true">已選取</button>
+    <span class="chip" style="background:var(--c-teal-soft);color:var(--text)">foundation</span>
+    <span class="chip" style="background:var(--c-yellow-soft);color:var(--text)">intermediate</span>
+    <span class="chip" style="background:var(--c-pink-soft);color:var(--text)">advanced</span>
+  </div>
+
+  <h2>Callout</h2>
+  <div class="callout" style="--c:var(--info);--cs:var(--info-soft);--ci:var(--info-ink)"><b>Note</b> 一般補充說明。</div>
+  <div class="callout" style="--c:var(--success);--cs:var(--success-soft);--ci:var(--success-ink)"><b>Tip</b> 實用技巧。</div>
+  <div class="callout" style="--c:var(--warning);--cs:var(--warning-soft);--ci:var(--warning-ink)"><b>Caution</b> 常見誤解或需要注意的地方。</div>
+  <div class="callout" style="--c:var(--error);--cs:var(--error-soft);--ci:var(--error-ink)"><b>Danger</b> 會影響 production 的操作。</div>
+  <div class="callout" style="--c:var(--c-gray);--cs:var(--c-gray-soft)"><b>模擬資料</b> 以下數值為教學用的合成資料。</div>
+  <div class="callout" style="--c:var(--c-purple);--cs:var(--c-purple-soft)"><b>簡化模型</b> 省略了部分實作細節。</div>
+
+  <h2>題目卡</h2>
+  <div class="q" style="--lv:var(--lv-intermediate)">
+    <div class="row"><span class="chip" style="background:var(--c-yellow-soft)">intermediate</span><code>api-003</code></div>
+    <p><b>How does a Shared Informer avoid hammering the API server?</b></p>
+    <details><summary>English answer</summary><p>It does one LIST, then a long-lived WATCH from that resourceVersion, and serves all readers from a local indexed cache…</p></details>
+    <p class="muted">詳解：多個 controller 共用同一份 cache 與 watch 連線……</p>
+  </div>
+
+  <h2>終端機</h2>
+  <div class="term"><span class="p">$</span> vmstat 1 3<br><span class="d"># 模擬資料</span><br>procs ---memory--- ---cpu---<br> r  b   free  buff  us sy id wa</div>
+</main>
+<script>
+  const ui = ['--primary','--primary-soft','--bg','--surface','--surface-2','--text','--text-2','--outline','--success','--warning','--error','--info'];
+  const roles = ['control','state','node','network','storage','external','failure'];
+  const sw = (v, soft) => `<div class="sw"><i style="background:var(${v})"></i>${soft ? `<i style="background:var(${soft})"></i>` : ''}<span>${v}</span></div>`;
+  document.getElementById('ui').innerHTML = ui.map(v => sw(v)).join('');
+  document.getElementById('roles').innerHTML = roles.map(r => sw(`--d-${r}`, `--d-${r}-soft`)).join('');
+  document.getElementById('theme').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+</script>
+</body>
+</html>
