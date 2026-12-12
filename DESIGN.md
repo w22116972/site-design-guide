@@ -1,6 +1,6 @@
 # DESIGN.md: 學習網站共用設計規範 v1.0.0
 
-給**人和 AI** 共同遵守的 UI/UX 規範。適用於所有靜態學習網站（interview-prep、k8s-handbook、linux-troubleshooting 及之後的新站）。
+給**人和 AI** 共同遵守的 UI/UX 規範。適用於所有靜態學習網站（interview-guide、k8s-guide、linux-guide 及之後的新站）。
 
 > AI 生成頁面或元件前必讀本檔與 [VISUALIZATION.md](VISUALIZATION.md)。規範沒寫到的，選最接近 Material Design 的做法，並在 PR 說明中提出，之後補進本檔。
 
@@ -37,7 +37,7 @@
 
 ## 3. 領域語意色（跨站一致）
 
-| 角色 | Token | 顏色 | k8s-handbook | linux-troubleshooting | interview-prep |
+| 角色 | Token | 顏色 | k8s-guide | linux-guide | interview-guide |
 |---|---|---|---|---|---|
 | control | `--d-control` | 藍 | Control Plane | CPU / compute | 計算、應用層 |
 | state | `--d-state` | 紫 | etcd / 狀態 | Memory | 資料庫、狀態 |

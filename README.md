@@ -38,6 +38,6 @@
 
 | 專案 | 要做的事 |
 |---|---|
-| interview-prep | 改用 `tokens.css` 的變數名稱（`--pri` 改成 `--primary` 等）；移除 Google Fonts 與 Material Symbols CDN，改用系統字型和內嵌 SVG icon；Mermaid 改用 `mermaidConfig()` 和語意 classDef |
-| k8s-handbook | 加入 `tokens.css` 和 `starlight.css`；`--k-*` 改成 `--d-*` 的別名；Mermaid classDef 的顏色從 Tailwind 色改成 Material 色（`cp→control`、`store→state`、`net→network`、`ext→external`、`fail→failure`） |
-| linux-troubleshooting | `global.css` 的 token 已經很接近，改成直接引用 `tokens.css`；**network 從綠色改成橘色**（跨站語意一致）；字型堆疊移除 "Google Sans" 和 "Product Sans" |
+| interview-guide | 改用 `tokens.css` 的變數名稱（`--pri` 改成 `--primary` 等）；移除 Google Fonts 與 Material Symbols CDN，改用系統字型和內嵌 SVG icon；Mermaid 改用 `mermaidConfig()` 和語意 classDef |
+| k8s-guide | 加入 `tokens.css` 和 `starlight.css`；`--k-*` 改成 `--d-*` 的別名；Mermaid classDef 的顏色從 Tailwind 色改成 Material 色（`cp→control`、`store→state`、`net→network`、`ext→external`、`fail→failure`） |
+| linux-guide | `global.css` 的 token 已經很接近，改成直接引用 `tokens.css`；**network 從綠色改成橘色**（跨站語意一致）；字型堆疊移除 "Google Sans" 和 "Product Sans" |

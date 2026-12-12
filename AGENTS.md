@@ -8,9 +8,9 @@ The **single source of truth for the UI/UX of all static learning sites**. Each 
 
 | Consumer | Uses |
 |---|---|
-| [interview-prep](https://github.com/w22116972/interview-prep) | `tokens.css` (light only for now) |
-| [k8s-handbook](https://github.com/w22116972/k8s-handbook) | `tokens.css` + `starlight.css` (Astro Starlight) |
-| [linux-troubleshooting](https://github.com/w22116972/linux-troubleshooting) | `tokens.css` (Astro) |
+| [interview-guide](https://github.com/w22116972/interview-guide) | `tokens.css` (light only for now) |
+| [k8s-guide](https://github.com/w22116972/k8s-guide) | `tokens.css` + `starlight.css` (Astro Starlight) |
+| [linux-guide](https://github.com/w22116972/linux-guide) | `tokens.css` (Astro) |
 
 There is no build, no package and no CI. Sites copy the files verbatim; they do not depend on this repo at build time.
 
